@@ -17,7 +17,7 @@ The project is divided into three main responsibilities:
 These rules apply to every member.
 
 ### 2.1 Maze
-- The maze will initially use an 8×8 grid (proposed design).
+- The maze will initially use an 16x16 grid (proposed design).
 - `#` represents a wall.
 - `.` represents an empty space.
 - `T` represents the treasure.
