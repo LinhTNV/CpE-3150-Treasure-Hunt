@@ -14,7 +14,7 @@
 #define TREASURE_ROW 14
 #define TREASURE_COL 14
 
-extern const uint8_t maze_data[MAZE_HEIGHT][MAZE_BYTES_PER_ROW];
+extern const uint8_t maze_data[MAZE_HEIGHT][MAZE_BYTES_PER_ROW] PROGMEM;
 
 uint8_t isWall(uint8_t row, uint8_t col);
 
