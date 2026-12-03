@@ -5,7 +5,7 @@
 
 ## 1. Project Overview
 
-Treasure Hunt is a maze-based game controlled using a two-axis analog joystick. The player must navigate through a maze, avoid walls, and reach the treasure before the countdown reaches zero.
+Treasure Hunt is a maze-based game controlled using a two-axis analog joystick. The player must navigate through a maze, avoid walls, and reach the treasure before the countdown reaches zero. Read EVERYTHING even it's not your part because it's a joint project, make no mistake.
 
 The project is divided into three main responsibilities:
 - **Linh:** Maze and game logic
