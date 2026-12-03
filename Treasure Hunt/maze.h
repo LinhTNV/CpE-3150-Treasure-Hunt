@@ -2,6 +2,7 @@
 #define MAZE_H
 
 #include <stdint.h>
+#include <avr/pgmspace.h>
 
 #define MAZE_WIDTH 16
 #define MAZE_HEIGHT 16
