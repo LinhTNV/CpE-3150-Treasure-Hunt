@@ -1,3 +1,4 @@
+
 #ifndef GAME_H
 #define GAME_H
 
@@ -36,8 +37,9 @@ extern GameData game;
 
 void resetGame(Difficulty difficulty);
 void startGame(void);
-void movePlayer(Direction direction);
+uint8_t movePlayer(Direction direction);
 void updateGame(void);
+void endGameLoss(void);
 uint8_t checkWin(void);
 
 #endif
