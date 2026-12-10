@@ -1,3 +1,4 @@
+
 #include "game.h"
 #include "maze.h"
 
@@ -20,20 +21,20 @@ void startGame(void)
     game.state = PLAYING;
 }
 
-void movePlayer(Direction direction)
+uint8_t movePlayer(Direction direction)
 {
-    if (game.state != PLAYING)
-        return;
-
     uint8_t newRow = game.playerRow;
     uint8_t newCol = game.playerCol;
+
+    if (game.state != PLAYING)
+        return 0;
 
     switch (direction) {
         case DIR_UP:
             if (newRow > 0)
                 newRow--;
             else
-                return;
+                return 0;
             break;
 
         case DIR_DOWN:
@@ -44,7 +45,7 @@ void movePlayer(Direction direction)
             if (newCol > 0)
                 newCol--;
             else
-                return;
+                return 0;
             break;
 
         case DIR_RIGHT:
@@ -52,14 +53,14 @@ void movePlayer(Direction direction)
             break;
 
         default:
-            return;
+            return 0;
     }
 
     if (newRow >= MAZE_HEIGHT || newCol >= MAZE_WIDTH)
-        return;
+        return 0;
 
     if (isWall(newRow, newCol))
-        return;
+        return 0;
 
     game.playerRow = newRow;
     game.playerCol = newCol;
@@ -67,6 +68,8 @@ void movePlayer(Direction direction)
 
     if (checkWin())
         game.state = WIN;
+
+    return 1;
 }
 
 uint8_t checkWin(void)
@@ -82,4 +85,10 @@ void updateGame(void)
 
     if (checkWin())
         game.state = WIN;
+}
+
+void endGameLoss(void)
+{
+    if (game.state == PLAYING)
+        game.state = LOSS;
 }
