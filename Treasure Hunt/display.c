@@ -203,3 +203,51 @@ void displayResult(const GameData *data)
     UART_printNumber(data->moveCount);
     UART_print("\n");
 }
+
+void displayDifficultyMenu(void)
+{
+    UART_print("\n===== DIFFICULTY =====\n");
+    UART_print("1. Easy - 90 seconds\n");
+    UART_print("2. Medium - 60 seconds\n");
+    UART_print("3. Hard - 30 seconds\n");
+    UART_print("4. Return\n");
+}
+
+void displayTime(int remainingSeconds)
+{
+    UART_print("Time remaining: ");
+    UART_printNumber((uint16_t)remainingSeconds);
+    UART_print(" seconds\n");
+}
+
+void displayHighScore(const uint16_t scores[3])
+{
+    const char *names[] = {
+        "Easy", "Medium", "Hard"
+    };
+
+    UART_print("\n===== HIGH SCORES =====\n");
+
+    for (uint8_t i = 0; i < 3; i++)
+    {
+        UART_print(names[i]);
+        UART_print(": ");
+
+        if (scores[i] == UINT16_MAX)
+        {
+            UART_print("No record\n");
+        }
+        else
+        {
+            UART_printNumber(scores[i]);
+            UART_print(" moves\n");
+        }
+    }
+}
+
+void displayExit(void)
+{
+    UART_print("\nThanks for playing!\n");
+    UART_print("Press switch 1 to return.\n");
+}
+
