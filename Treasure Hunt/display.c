@@ -82,8 +82,8 @@ void displayMenu(void)
     UART_print("2. Instructions\n");
     UART_print("3. Difficulty\n");
     UART_print("4. High Score / Best Result\n");
-    UART_print("5. Exit\n");
-    UART_print("Use the switches to select an option.\n");
+    UART_print("5. Exit - Joystick LEFT\n");
+    UART_print("Use switches 1-4 to select an option.\n");
 }
 
 void displayInstructions(void)
